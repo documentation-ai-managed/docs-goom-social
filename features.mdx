@@ -1,0 +1,117 @@
+---
+title: Core Features
+description: Explore the essential capabilities of Goom Social for streamlined documentation organization, collaboration, and maintenance.
+---
+
+## Overview
+
+Goom Social provides powerful tools to organize, collaborate on, and maintain your documentation effectively. You can structure content with folders, control access via permissions, track changes with version history, and find information quickly using search and filters. These features help teams scale documentation without chaos.
+
+<Columns cols={2}>
+  <Card title="Document Structuring" icon="folder" href="#document-structuring">
+    Organize docs into intuitive folder hierarchies.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Manage permissions and real-time edits.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track and revert changes effortlessly.
+  </Card>
+  <Card title="Search Tools" icon="search" href="#search-tools">
+    Filter and discover content instantly.
+  </Card>
+</Columns>
+
+## Document Structuring and Folders
+
+Create a clear hierarchy for your documentation using folders. Nest pages deeply to match your project's architecture, such as `/api/reference` or `/guides/advanced`.
+
+<Steps>
+  <Step title="Create Folder" icon="folder-plus">
+    Navigate to your workspace root. Click the `New Folder` button and name it, e.g., `API Docs`.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Inside the folder, create new MDX pages. Drag and drop to reorder.
+  </Step>
+  <Step title="Nest Folders" icon="folder">
+    Right-click a folder and select `New Subfolder` for deeper organization.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming like `v1.0/` for versions to keep structures predictable.
+</Callout>
+
+## Collaboration and Permissions
+
+Invite team members and set granular permissions. Control who views, edits, or publishes docs.
+
+<Tabs>
+  <Tab title="Viewer" icon="eye">
+    Read-only access. Ideal for external stakeholders.
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Modify content and reorganize folders.
+  </Tab>
+  <Tab title="Admin" icon="shield">
+    Manage users, permissions, and workspace settings.
+  </Tab>
+</Tabs>
+
+| Role     | View | Edit | Publish | Manage Users |
+|----------|------|------|---------|--------------|
+| Viewer   | ✅   | ❌   | ❌      | ❌           |
+| Editor   | ✅   | ✅   | ❌      | ❌           |
+| Admin    | ✅   | ✅   | ✅      | ✅           |
+
+## Version History Tracking
+
+Every edit creates a snapshot. View diffs, restore previous versions, or compare changes.
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  goom version list --doc-id=12345
+  # Output:
+  # v1.2.0 - 2024-10-15 (Latest)
+  # v1.1.0 - 2024-10-10
+  goom version restore 12345 v1.1.0
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/docs/12345/versions', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const versions = await response.json();
+  // Restore: PATCH /docs/12345/restore?v=1.1.0
+  ```
+</CodeGroup>
+
+<ParamField path="doc-id" param-type="string" required="true">
+  Unique document identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authentication.
+</ParamField>
+
+## Search and Filtering Tools
+
+Search across all docs with full-text indexing. Filter by tags, folders, or updated date.
+
+<Expandable title="Advanced Filters" default-open="false">
+  Combine filters like `tag:api updated>2024-10-01 folder:/guides`.
+  
+  ```javascript
+  // API example
+  const search = await fetch('https://api.example.com/search?q=authentication&filters={tags:["api"], updated_after:"2024-10-01"}');
+  ```
+</Expandable>
+
+```mermaid
+graph TD
+    A[Search Query] --> B[Index Scan]
+    B --> C[Apply Filters]
+    C --> D[Results]
+    D --> E[Preview Snippets]
+```
+
+These core features integrate seamlessly, enabling efficient documentation workflows. Start by structuring your folders today for immediate organization gains.

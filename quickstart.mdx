@@ -1,0 +1,140 @@
+---
+title: Quickstart Guide
+description: Set up your Goom Social account and create your first documentation space in just a few minutes to begin managing your projects.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: Existing project files (Markdown, images, or a Git repository) to import
+
+<Callout kind="info">
+
+Goom Social is free to start. Upgrade plans unlock advanced collaboration features.
+
+</Callout>
+
+## Create Your First Documentation Space
+
+Follow these steps to sign up, create a space, and import content. You'll be up and running in under 5 minutes.
+
+<Steps>
+  <Step title="Sign Up and Log In" icon="user-plus">
+
+  Visit [https://app.goomsocial.com](https://app.goomsocial.com) and click **Sign Up**.
+
+  1. Enter your email and create a password.
+  2. Verify your email via the confirmation link.
+  3. Log in to access the dashboard.
+
+  </Step>
+
+  <Step title="Create a New Space" icon="plus">
+
+  From the dashboard:
+
+  1. Click **New Space** in the top right.
+  2. Enter a name like `My Project Docs`.
+  3. Select **Documentation** template.
+  4. Click **Create**.
+
+  Your new space opens with a welcome page.
+
+  </Step>
+
+  <Step title="Import Initial Project Files" icon="upload">
+
+  Add your project content quickly.
+
+  <Tabs>
+    <Tab title="Drag & Drop" icon="mouse-pointer">
+      Drag Markdown files, images, or ZIP archives directly onto the space editor.
+    </Tab>
+    <Tab title="Git Import" icon="git-branch">
+      Connect your repo:
+
+````bash
+git remote add goom https://app.goomsocial.com/spaces/{SPACE_ID}/git
+git push goom main
+````
+
+      Replace `{SPACE_ID}` with your space ID from the settings.
+    </Tab>
+    <Tab title="CLI Tool" icon="terminal">
+      Install and use the Goom CLI:
+
+      <CodeGroup tabs="npm,yarn">
+```bash
+npm install -g @goomsocial/cli
+```
+```bash
+yarn global add @goomsocial/cli
+```
+      </CodeGroup>
+
+````bash
+goom login
+goom space import my-project/ --space-id {SPACE_ID}
+````
+    </Tab>
+  </Tabs>
+
+  </Step>
+
+  <Step title="Explore the Interface" icon="layout">
+
+  Key areas:
+
+  | Section     | Purpose                          |
+  |-------------|----------------------------------|
+  | Sidebar     | Navigate spaces and pages        |
+  | Editor      | Edit Markdown/MDX content        |
+  | Preview     | Live preview of changes          |
+  | Settings    | Manage permissions and exports   |
+
+  </Step>
+</Steps>
+
+## Interface Tour
+
+Get familiar with the main components using this overview.
+
+<Columns cols={3}>
+  <Card title="Navigation Sidebar" icon="menu" href="#navigation">
+    Access all your spaces, pages, and search. Pin favorites for quick access.
+  </Card>
+  <Card title="Page Editor" icon="edit-3" href="#editor">
+    Real-time Markdown editor with live preview. Supports images, code blocks, and embeds.
+  </Card>
+  <Card title="Collaboration Panel" icon="users" href="#collaboration">
+    Invite team members, track changes, and leave comments in real-time.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+
+Customize your space theme in **Settings > Appearance** to match your brand.
+
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Learn Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and SSO.
+  </Card>
+  <Card title="Advanced Guides" icon="book-open" href="/introduction">
+    Dive into features like custom domains and webhooks.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Import fails?** Check file size limits (50MB per file) and supported formats (MD, MDX, PNG, JPG).
+- **Login issues?** Clear browser cache or try incognito mode.
+- **Need help?** Visit the [help center](/faq).
+
+</Expandable>

@@ -1,0 +1,117 @@
+---
+title: Changelog
+description: Review the version history of Goom Social, including recent updates, new features, and important changes.
+---
+
+## Stay Updated
+
+<Callout kind="info">
+  Follow the latest releases to ensure you leverage new features and security improvements in Goom Social. Check this page regularly or subscribe to notifications.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with Goom Social in minutes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Explore authentication and endpoints.
+  </Card>
+  <Card title="Guides" icon="book-open" href="/introduction">
+    Dive into core concepts and workflows.
+  </Card>
+</Columns>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time social feed updates using WebSockets for instant notifications.
+- Introduced advanced analytics dashboard to track user engagement metrics.
+
+## Improvements
+
+- Optimized API response times by `>30%` for high-traffic social endpoints.
+- Enhanced mobile responsiveness in the admin dashboard.
+
+## Bug Fixes
+
+- Fixed intermittent failures in post sharing when using `https://api.example.com/v1/posts`.
+- Resolved authentication token refresh issues during long sessions.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched group chat functionality with end-to-end encryption support.
+- Integrated OAuth2 flows for seamless third-party logins.
+
+## Bug Fixes
+
+- Corrected profile image upload errors for files `>5MB`.
+- Patched vulnerability in webhook endpoints (CVE-2024-XXXX).
+
+<Expandable title="Migration Notes" default-open="true">
+
+If you used the legacy webhook URL, update to the new format:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const webhookUrl = 'https://your-webhook-url.com/webhook/v2';
+  fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${YOUR_TOKEN}` },
+    body: JSON.stringify({ event: 'post.created' })
+  });
+  ```
+  ```python
+  import requests
+  webhook_url = 'https://your-webhook-url.com/webhook/v2'
+  headers = {'Authorization': f'Bearer {YOUR_TOKEN}'}
+  requests.post(webhook_url, json={'event': 'post.created'}, headers=headers)
+  ```
+</CodeGroup>
+
+</Expandable>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Deprecated `v0` API endpoints. Migrate to `https://api.example.com/v1`.
+- Removed legacy `user.profile_old` field; use `user.profile` instead.
+
+## New Features
+
+- Core social networking API with posts, likes, and follows.
+- User authentication via API keys and JWT tokens.
+
+## Initial Setup Steps
+
+<Steps>
+  <Step title="Update Dependencies" icon="package">
+    
+````bash
+npm install goom-social@1.0.0
+````
+
+  </Step>
+  <Step title="Regenerate Tokens" icon="key">
+    Call `https://auth.example.com/v1/tokens/refresh` with your old key.
+  </Step>
+</Steps>
+
+</Update>
+
+## Deprecations and Next Steps
+
+Review all updates above for migration details. For `v1.0.0` breaking changes, test your integrations thoroughly.
+
+<Callout kind="tip">
+  Join our community forum for discussions on upcoming `v1.3.0` features like AI-powered content recommendations.
+</Callout>
